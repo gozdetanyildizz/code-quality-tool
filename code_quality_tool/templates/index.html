@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+
+    <!-- Proje Özeti -->
+    <div class="col-12">
+        <div class="blur-bg p-4">
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start gap-3">
+
+                <div>
+                    <h2 class="h4 mb-1">Proje Özeti</h2>
+                    <p class="mb-0 text-secondary">
+                        Statik analiz, kod kokuları, hotspot hatları ve duplicate tespiti.
+                    </p>
+                    <p class="mb-0 text-secondary">
+                        <span class="text-light">Kök dizin:</span>
+                        <code>{{ root }}</code>
+                    </p>
+                </div>
+
+                <form method="post" class="d-flex gap-2 w-100 w-lg-auto">
+                    <input type="text"
+                        name="root_path"
+                        class="form-control form-control-sm"
+                        placeholder="Proje klasör yolu"
+                        value="{{ root }}">
+                    <button class="btn btn-sm btn-primary px-3">Analiz Et</button>
+                </form>
+
+            </div>
+
+            {% if error_msg %}
+            <div class="alert alert-danger mt-3 mb-0">
+                {{ error_msg }}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Üst Metrik Kartları -->
+    <div class="col-md-3 col-sm-6">
+        <div class="card-metric p-3">
+            <div class="metric-label">Dosya Sayısı</div>
+            <div class="metric-value text-info">{{ total_files }}</div>
+            <div class="text-secondary small">Analiz edilen .py dosyası</div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="card-metric p-3">
+            <div class="metric-label">Fonksiyon Sayısı</div>
+            <div class="metric-value text-warning">{{ total_functions }}</div>
+            <div class="text-secondary small">Toplam fonksiyon/metot</div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="card-metric p-3">
+            <div class="metric-label">Ortalama MI</div>
+            <div class="metric-value text-success">{{ "%.1f"|format(avg_mi) }}</div>
+            <div class="text-secondary small">Maintainability Index</div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="card-metric p-3">
+            <div class="metric-label">Ortalama CC</div>
+            <div class="metric-value text-danger">{{ "%.1f"|format(avg_cc) }}</div>
+            <div class="text-secondary small">Cyclomatic Complexity</div>
+        </div>
+    </div>
+
+    <!-- Dosya Tablosu -->
+    <div class="col-lg-8">
+        <div class="blur-bg p-3">
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h5 mb-0">En Riskli Dosyalar</h3>
+                <span class="badge bg-secondary badge-pill">
+                    {{ file_summaries|length }} dosya listeleniyor
+                </span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-dark table-hover table-sm align-middle mb-0">
+                    <thead>
+                        <tr class="text-secondary">
+                            <th>Dosya</th>
+                            <th class="text-center">En Düşük MI</th>
+                            <th class="text-center">Max CC</th>
+                            <th class="text-center">Koku</th>
+                            <th class="text-end">Detay</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in file_summaries %}
+                        <tr class="file-row">
+                            <td data-href="{{ url_for('file_detail', filepath=item.path) }}" class="clickable-row">
+                                <span class="fw-semibold">{{ item.filename }}</span>
+                                <div class="small text-secondary">
+                                    <code>{{ item.path }}</code>
+                                </div>
+                            </td>
+
+                            <!-- MI -->
+                            <td class="text-center">
+                                <span class="badge
+                                    {% if item.worst_mi < 40 %}
+                                        bg-danger
+                                    {% elif item.worst_mi < 70 %}
+                                        bg-warning text-dark
+                                    {% else %}
+                                        bg-success
+                                    {% endif %}
+                                ">
+                                    {{ "%.1f"|format(item.worst_mi) }}
+                                </span>
+                            </td>
+
+                            <!-- CC -->
+                            <td class="text-center">
+                                <span class="badge
+                                    {% if item.max_cc >= 10 %}
+                                        bg-danger
+                                    {% elif item.max_cc >= 5 %}
+                                        bg-warning text-dark
+                                    {% else %}
+                                        bg-success
+                                    {% endif %}
+                                ">
+                                    {{ item.max_cc }}
+                                </span>
+                            </td>
+
+                            <!-- Smell -->
+                            <td class="text-center">
+                                {% if item.smell_count == 0 %}
+                                <span class="badge bg-success">Yok</span>
+                                {% else %}
+                                <span class="badge bg-danger">{{ item.smell_count }}</span>
+                                {% endif %}
+                            </td>
+
+                            <!-- Detay Butonu -->
+                            <td class="text-end">
+                                <a href="{{ url_for('file_detail', filepath=item.path) }}"
+                                   class="btn btn-sm btn-outline-info">
+                                    Görüntüle
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                        {% if file_summaries|length == 0 %}
+                        <tr>
+                            <td colspan="5" class="text-center text-secondary py-3">
+                                Henüz analiz edilebilen dosya bulunamadı.
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modül Duplicate -->
+    <div class="col-lg-4">
+        <div class="blur-bg p-3 h-100">
+            <h3 class="h5 mb-3">Modül Duplicate Tespiti</h3>
+
+            {% if not module_duplicates %}
+            <p class="text-success small mb-0">Modül duplicate tespit edilmedi ✔</p>
+            {% else %}
+            <div class="small" style="max-height: 420px; overflow-y: auto;">
+                {% for d in module_duplicates %}
+                <div class="border rounded-3 p-2 mb-2 border-info bg-black bg-opacity-25">
+                    <div class="fw-semibold mb-1">
+                        {{ d.file_1 }} <span class="text-secondary">↔</span> {{ d.file_2 }}
+                    </div>
+                    <div class="text-secondary">
+                        Benzerlik:
+                        <span class="text-info">{{ "%.2f"|format(d.similarity) }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

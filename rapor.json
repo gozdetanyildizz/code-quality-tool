@@ -1,0 +1,40 @@
+{
+    "metrics": {
+        "functions": [
+            {
+                "name": "very_long_function",
+                "loc": 25,
+                "lineno": 3,
+                "end_lineno": 27,
+                "parameter_count": 6,
+                "cyclomatic_complexity": 11,
+                "nesting_depth": 4,
+                "parent_class": null
+            }
+        ],
+        "classes": []
+    },
+    "smells": [
+        {
+            "smell_type": "Long Parameter List",
+            "message": "very_long_function çok fazla parametre alıyor.",
+            "target": "very_long_function",
+            "severity": "MEDIUM"
+        },
+        {
+            "smell_type": "High Cyclomatic Complexity",
+            "message": "very_long_function karmaşıklığı yüksek.",
+            "target": "very_long_function",
+            "severity": "HIGH"
+        }
+    ],
+    "refactor_suggestions": {
+        "very_long_function": [
+            "Parametreleri sınıf veya obje içinde gruplayın (Parameter Object).",
+            "Default değerler ekleyin.",
+            "Koşulları sadeleştirin.",
+            "Fonksiyonu küçük fonksiyonlara bölün.",
+            "Strategy Pattern kullanmayı düşünün."
+        ]
+    }
+}

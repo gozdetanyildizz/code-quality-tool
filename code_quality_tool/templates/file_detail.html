@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-12">
+        <div class="blur-bg p-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-2">
+                <div>
+                    <h2 class="h5 mb-1">Dosya Detayı</h2>
+                    <p class="mb-0 text-secondary">
+                        <code>{{ file_path }}</code>
+                    </p>
+                </div>
+                <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-light">
+                    ← Proje Özetine Dön
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fonksiyon kartları -->
+    <div class="col-lg-4">
+        <div class="blur-bg p-3 h-100">
+            <h3 class="h6 mb-3">Fonksiyon Özeti</h3>
+            {% if func_summary %}
+                <div class="d-flex flex-column gap-2 small">
+                    {% for f in func_summary %}
+                        <div class="border rounded-3 p-2 bg-black bg-opacity-25">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-semibold">{{ f.name }}</span>
+                                <span class="badge
+                                    {% if f.mi < 40 %}
+                                        bg-danger
+                                    {% elif f.mi < 70 %}
+                                        bg-warning text-dark
+                                    {% else %}
+                                        bg-success
+                                    {% endif %}
+                                ">
+                                    MI {{ "%.1f"|format(f.mi) }}
+                                </span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-secondary">LOC: <span class="text-light">{{ f.loc }}</span></span>
+                                <span class="text-secondary">CC: <span class="text-light">{{ f.cc }}</span></span>
+                                <span class="text-secondary">Cog.: <span class="text-light">{{ f.cognitive }}</span></span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-secondary small mb-0">Fonksiyon bulunamadı.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Kod Kokuları ve Duplicate -->
+    <div class="col-lg-4">
+        <div class="blur-bg p-3 mb-3">
+            <h3 class="h6 mb-2">Kod Kokuları</h3>
+            {% if not smells %}
+                <p class="text-success small mb-0">Kod kokusu bulunamadı ✔</p>
+            {% else %}
+                <div class="small d-flex flex-column gap-2">
+                    {% for s in smells %}
+                        <div class="border-start border-3 border-danger ps-2">
+                            <div class="fw-semibold">
+                                [{{ s.severity }}] {{ s.smell_type }} → {{ s.target }}
+                            </div>
+                            <div class="text-secondary">
+                                {{ s.message }}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="blur-bg p-3">
+            <h3 class="h6 mb-2">Fonksiyon Bazlı Duplicate</h3>
+            {% if not duplicates %}
+                <p class="text-success small mb-0">Duplicate bulunmadı ✔</p>
+            {% else %}
+                <div class="small d-flex flex-column gap-2">
+                    {% for d in duplicates %}
+                        <div class="border-start border-3 border-info ps-2">
+                            <div class="fw-semibold">
+                                {{ d.function_1 }} ↔ {{ d.function_2 }}
+                            </div>
+                            <div class="text-secondary">
+                                Benzerlik: {{ "%.2f"|format(d.similarity) }}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+<!-- Hotspot Heatmap + Satır Bazlı Görünüm -->
+<div class="col-lg-4">
+    <div class="blur-bg p-3">
+        <h3 class="h6 mb-3">Hotspot Heatmap</h3>
+        {% if not heatmap_rows %}
+            <p class="text-secondary small mb-0">Hotspot bilgisi bulunamadı.</p>
+        {% else %}
+            <div class="small" style="max-height: 420px; overflow-y: auto;">
+
+                {% for row in heatmap_rows %}
+                    <div class="heatmap-row">
+                        <!-- Bar + risk değeri -->
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="heatmap-bar flex-grow-1">
+                                <div class="heatmap-bar-fill"
+                                     data-width="{{ row.risk }}"
+                                     style="background: {{ row.color }};">
+                                </div>
+                            </div>
+                            <span class="text-secondary" style="min-width: 42px; text-align: right;">
+                                {{ row.risk }}%
+                            </span>
+                        </div>
+
+                        <!-- Satır numarası + kod (tooltip burada) -->
+                        <div class="heatmap-line mt-1"
+                             data-tooltip="{{ row.content|e }}">
+                            <span class="line-number">
+                                {{ row.lineno }}
+                            </span>
+                            <code class="flex-grow-1 text-truncate">
+                                {{ row.content.strip() }}
+                            </code>
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+
+    <!-- (İstersen buraya ileride AI öneri paneli ekleyebiliriz) -->
+</div>
+{% endblock %}

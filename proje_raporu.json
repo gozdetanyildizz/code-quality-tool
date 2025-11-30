@@ -1,0 +1,566 @@
+{
+    "files": [
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\code_quality_tool\\analyzer.py",
+            "functions": [
+                {
+                    "name": "__init__",
+                    "loc": 6,
+                    "cyclomatic_complexity": 1,
+                    "param_count": 2,
+                    "nesting": 0,
+                    "parent_class": "CodeAnalyzer",
+                    "lineno": 34,
+                    "end_lineno": 39
+                },
+                {
+                    "name": "analyze",
+                    "loc": 3,
+                    "cyclomatic_complexity": 1,
+                    "param_count": 1,
+                    "nesting": 0,
+                    "parent_class": "CodeAnalyzer",
+                    "lineno": 41,
+                    "end_lineno": 43
+                },
+                {
+                    "name": "_analyze_body",
+                    "loc": 27,
+                    "cyclomatic_complexity": 4,
+                    "param_count": 2,
+                    "nesting": 2,
+                    "parent_class": "CodeAnalyzer",
+                    "lineno": 46,
+                    "end_lineno": 72
+                },
+                {
+                    "name": "__init__",
+                    "loc": 4,
+                    "cyclomatic_complexity": 1,
+                    "param_count": 2,
+                    "nesting": 0,
+                    "parent_class": "BodyVisitor",
+                    "lineno": 48,
+                    "end_lineno": 51
+                },
+                {
+                    "name": "generic_visit",
+                    "loc": 16,
+                    "cyclomatic_complexity": 4,
+                    "param_count": 2,
+                    "nesting": 2,
+                    "parent_class": "BodyVisitor",
+                    "lineno": 53,
+                    "end_lineno": 68
+                },
+                {
+                    "name": "visit_FunctionDef",
+                    "loc": 23,
+                    "cyclomatic_complexity": 2,
+                    "param_count": 2,
+                    "nesting": 1,
+                    "parent_class": "CodeAnalyzer",
+                    "lineno": 75,
+                    "end_lineno": 97
+                },
+                {
+                    "name": "visit_ClassDef",
+                    "loc": 33,
+                    "cyclomatic_complexity": 3,
+                    "param_count": 2,
+                    "nesting": 1,
+                    "parent_class": "CodeAnalyzer",
+                    "lineno": 100,
+                    "end_lineno": 132
+                },
+                {
+                    "name": "analyze_file",
+                    "loc": 5,
+                    "cyclomatic_complexity": 1,
+                    "param_count": 1,
+                    "nesting": 0,
+                    "parent_class": null,
+                    "lineno": 135,
+                    "end_lineno": 139
+                }
+            ],
+            "classes": [
+                {
+                    "name": "FunctionMetrics",
+                    "loc": 9,
+                    "method_count": 0,
+                    "total_complexity": 0
+                },
+                {
+                    "name": "ClassMetrics",
+                    "loc": 9,
+                    "method_count": 0,
+                    "total_complexity": 0
+                },
+                {
+                    "name": "CodeAnalyzer",
+                    "loc": 100,
+                    "method_count": 0,
+                    "total_complexity": 0
+                },
+                {
+                    "name": "BodyVisitor",
+                    "loc": 22,
+                    "method_count": 0,
+                    "total_complexity": 0
+                }
+            ],
+            "smells": [
+                {
+                    "smell_type": "Data Class",
+                    "message": "CodeAnalyzer neredeyse sadece veri tutuyor.",
+                    "target": "CodeAnalyzer",
+                    "severity": "MEDIUM"
+                },
+                {
+                    "smell_type": "Duplicate Code",
+                    "message": "_analyze_body ve generic_visit arasında benzerlik tespit edildi (sim=0.59).",
+                    "target": "_analyze_body ↔ generic_visit",
+                    "severity": "HIGH"
+                }
+            ],
+            "suggestions": {
+                "CodeAnalyzer": [
+                    "Bu sınıfa işlevsel metotlar ekleyin.",
+                    "Veriyi işleyen mantığı ilgili sınıfa taşıyın."
+                ]
+            }
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\code_quality_tool\\cli.py",
+            "functions": [
+                {
+                    "name": "main",
+                    "loc": 94,
+                    "cyclomatic_complexity": 15,
+                    "param_count": 0,
+                    "nesting": 3,
+                    "parent_class": null,
+                    "lineno": 15,
+                    "end_lineno": 108
+                }
+            ],
+            "classes": [],
+            "smells": [
+                {
+                    "smell_type": "Long Method",
+                    "message": "main çok uzun (LOC=94).",
+                    "target": "main",
+                    "severity": "MEDIUM"
+                },
+                {
+                    "smell_type": "High Cyclomatic Complexity",
+                    "message": "main karmaşıklığı yüksek.",
+                    "target": "main",
+                    "severity": "HIGH"
+                }
+            ],
+            "suggestions": {
+                "main": [
+                    "Metodu daha küçük parçalara bölün (Extract Method).",
+                    "Erken return (guard clauses) kullanın.",
+                    "Koşulları sadeleştirin.",
+                    "Fonksiyonu küçük fonksiyonlara bölün.",
+                    "Strategy Pattern kullanmayı düşünün."
+                ]
+            }
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\code_quality_tool\\dashboard.py",
+            "functions": [],
+            "classes": [],
+            "smells": [],
+            "suggestions": {}
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\code_quality_tool\\directory_analyzer.py",
+            "functions": [
+                {
+                    "name": "analyze_directory",
+                    "loc": 45,
+                    "cyclomatic_complexity": 5,
+                    "param_count": 1,
+                    "nesting": 3,
+                    "parent_class": null,
+                    "lineno": 13,
+                    "end_lineno": 57
+                }
+            ],
+            "classes": [],
+            "smells": [
+                {
+                    "smell_type": "Long Method",
+                    "message": "analyze_directory çok uzun (LOC=45).",
+                    "target": "analyze_directory",
+                    "severity": "MEDIUM"
+                }
+            ],
+            "suggestions": {
+                "analyze_directory": [
+                    "Metodu daha küçük parçalara bölün (Extract Method).",
+                    "Erken return (guard clauses) kullanın."
+                ]
+            }
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\code_quality_tool\\duplicate_detector.py",
+            "functions": [
+                {
+                    "name": "tokenize_source",
+                    "loc": 12,
+                    "cyclomatic_complexity": 1,
+                    "param_count": 1,
+                    "nesting": 0,
+                    "parent_class": null,
+                    "lineno": 7,
+                    "end_lineno": 18
+                },
+                {
+                    "name": "make_ngrams",
+                    "loc": 5,
+                    "cyclomatic_complexity": 1,
+                    "param_count": 2,
+                    "nesting": 0,
+                    "parent_class": null,
+                    "lineno": 21,
+                    "end_lineno": 25
+                },
+                {
+                    "name": "jaccard_similarity",
+                    "loc": 9,
+                    "cyclomatic_complexity": 3,
+                    "param_count": 2,
+                    "nesting": 2,
+                    "parent_class": null,
+                    "lineno": 28,
+                    "end_lineno": 36
+                },
+                {
+                    "name": "detect_function_duplicates",
+                    "loc": 38,
+                    "cyclomatic_complexity": 5,
+                    "param_count": 4,
+                    "nesting": 3,
+                    "parent_class": null,
+                    "lineno": 39,
+                    "end_lineno": 76
+                },
+                {
+                    "name": "detect_module_duplicate",
+                    "loc": 21,
+                    "cyclomatic_complexity": 2,
+                    "param_count": 4,
+                    "nesting": 1,
+                    "parent_class": null,
+                    "lineno": 79,
+                    "end_lineno": 99
+                }
+            ],
+            "classes": [],
+            "smells": [],
+            "suggestions": {}
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\code_quality_tool\\metrics.py",
+            "functions": [],
+            "classes": [],
+            "smells": [],
+            "suggestions": {}
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\code_quality_tool\\project_report_json.py",
+            "functions": [
+                {
+                    "name": "save_project_report",
+                    "loc": 41,
+                    "cyclomatic_complexity": 5,
+                    "param_count": 3,
+                    "nesting": 2,
+                    "parent_class": null,
+                    "lineno": 7,
+                    "end_lineno": 47
+                }
+            ],
+            "classes": [],
+            "smells": [
+                {
+                    "smell_type": "Long Method",
+                    "message": "save_project_report çok uzun (LOC=41).",
+                    "target": "save_project_report",
+                    "severity": "MEDIUM"
+                }
+            ],
+            "suggestions": {
+                "save_project_report": [
+                    "Metodu daha küçük parçalara bölün (Extract Method).",
+                    "Erken return (guard clauses) kullanın."
+                ]
+            }
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\code_quality_tool\\refactor_suggestions.py",
+            "functions": [
+                {
+                    "name": "generate_refactor_suggestions",
+                    "loc": 13,
+                    "cyclomatic_complexity": 5,
+                    "param_count": 1,
+                    "nesting": 4,
+                    "parent_class": null,
+                    "lineno": 38,
+                    "end_lineno": 50
+                }
+            ],
+            "classes": [],
+            "smells": [],
+            "suggestions": {}
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\code_quality_tool\\report.py",
+            "functions": [
+                {
+                    "name": "format_text_report",
+                    "loc": 20,
+                    "cyclomatic_complexity": 4,
+                    "param_count": 1,
+                    "nesting": 2,
+                    "parent_class": null,
+                    "lineno": 7,
+                    "end_lineno": 26
+                }
+            ],
+            "classes": [],
+            "smells": [],
+            "suggestions": {}
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\code_quality_tool\\report_json.py",
+            "functions": [
+                {
+                    "name": "metrics_to_dict",
+                    "loc": 32,
+                    "cyclomatic_complexity": 1,
+                    "param_count": 2,
+                    "nesting": 0,
+                    "parent_class": null,
+                    "lineno": 10,
+                    "end_lineno": 41
+                },
+                {
+                    "name": "save_json_report",
+                    "loc": 22,
+                    "cyclomatic_complexity": 2,
+                    "param_count": 6,
+                    "nesting": 1,
+                    "parent_class": null,
+                    "lineno": 44,
+                    "end_lineno": 65
+                }
+            ],
+            "classes": [],
+            "smells": [
+                {
+                    "smell_type": "Long Parameter List",
+                    "message": "save_json_report çok fazla parametre alıyor.",
+                    "target": "save_json_report",
+                    "severity": "MEDIUM"
+                }
+            ],
+            "suggestions": {
+                "save_json_report": [
+                    "Parametreleri sınıf veya obje içinde gruplayın (Parameter Object).",
+                    "Default değerler ekleyin."
+                ]
+            }
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\code_quality_tool\\smells.py",
+            "functions": [
+                {
+                    "name": "__init__",
+                    "loc": 5,
+                    "cyclomatic_complexity": 1,
+                    "param_count": 5,
+                    "nesting": 0,
+                    "parent_class": "CodeSmell",
+                    "lineno": 9,
+                    "end_lineno": 13
+                },
+                {
+                    "name": "to_dict",
+                    "loc": 7,
+                    "cyclomatic_complexity": 1,
+                    "param_count": 1,
+                    "nesting": 0,
+                    "parent_class": "CodeSmell",
+                    "lineno": 15,
+                    "end_lineno": 21
+                },
+                {
+                    "name": "__init__",
+                    "loc": 4,
+                    "cyclomatic_complexity": 1,
+                    "param_count": 4,
+                    "nesting": 0,
+                    "parent_class": "SmellDetector",
+                    "lineno": 40,
+                    "end_lineno": 43
+                },
+                {
+                    "name": "detect",
+                    "loc": 78,
+                    "cyclomatic_complexity": 13,
+                    "param_count": 1,
+                    "nesting": 3,
+                    "parent_class": "SmellDetector",
+                    "lineno": 45,
+                    "end_lineno": 122
+                },
+                {
+                    "name": "detect_smells",
+                    "loc": 3,
+                    "cyclomatic_complexity": 1,
+                    "param_count": 3,
+                    "nesting": 0,
+                    "parent_class": null,
+                    "lineno": 125,
+                    "end_lineno": 127
+                }
+            ],
+            "classes": [
+                {
+                    "name": "CodeSmell",
+                    "loc": 14,
+                    "method_count": 0,
+                    "total_complexity": 0
+                },
+                {
+                    "name": "SmellDetector",
+                    "loc": 99,
+                    "method_count": 0,
+                    "total_complexity": 0
+                }
+            ],
+            "smells": [
+                {
+                    "smell_type": "Long Method",
+                    "message": "detect çok uzun (LOC=78).",
+                    "target": "detect",
+                    "severity": "MEDIUM"
+                },
+                {
+                    "smell_type": "High Cyclomatic Complexity",
+                    "message": "detect karmaşıklığı yüksek.",
+                    "target": "detect",
+                    "severity": "HIGH"
+                },
+                {
+                    "smell_type": "Data Class",
+                    "message": "SmellDetector neredeyse sadece veri tutuyor.",
+                    "target": "SmellDetector",
+                    "severity": "MEDIUM"
+                }
+            ],
+            "suggestions": {
+                "detect": [
+                    "Metodu daha küçük parçalara bölün (Extract Method).",
+                    "Erken return (guard clauses) kullanın.",
+                    "Koşulları sadeleştirin.",
+                    "Fonksiyonu küçük fonksiyonlara bölün.",
+                    "Strategy Pattern kullanmayı düşünün."
+                ],
+                "SmellDetector": [
+                    "Bu sınıfa işlevsel metotlar ekleyin.",
+                    "Veriyi işleyen mantığı ilgili sınıfa taşıyın."
+                ]
+            }
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\code_quality_tool\\__init__.py",
+            "functions": [],
+            "classes": [],
+            "smells": [],
+            "suggestions": {}
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\examples\\bad_sample.py",
+            "functions": [
+                {
+                    "name": "very_long_function",
+                    "loc": 25,
+                    "cyclomatic_complexity": 11,
+                    "param_count": 6,
+                    "nesting": 4,
+                    "parent_class": null,
+                    "lineno": 3,
+                    "end_lineno": 27
+                }
+            ],
+            "classes": [],
+            "smells": [
+                {
+                    "smell_type": "Long Parameter List",
+                    "message": "very_long_function çok fazla parametre alıyor.",
+                    "target": "very_long_function",
+                    "severity": "MEDIUM"
+                },
+                {
+                    "smell_type": "High Cyclomatic Complexity",
+                    "message": "very_long_function karmaşıklığı yüksek.",
+                    "target": "very_long_function",
+                    "severity": "HIGH"
+                }
+            ],
+            "suggestions": {
+                "very_long_function": [
+                    "Parametreleri sınıf veya obje içinde gruplayın (Parameter Object).",
+                    "Default değerler ekleyin.",
+                    "Koşulları sadeleştirin.",
+                    "Fonksiyonu küçük fonksiyonlara bölün.",
+                    "Strategy Pattern kullanmayı düşünün."
+                ]
+            }
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\examples\\sample1.py",
+            "functions": [
+                {
+                    "name": "simple",
+                    "loc": 2,
+                    "cyclomatic_complexity": 1,
+                    "param_count": 2,
+                    "nesting": 0,
+                    "parent_class": null,
+                    "lineno": 3,
+                    "end_lineno": 4
+                },
+                {
+                    "name": "complex_function",
+                    "loc": 9,
+                    "cyclomatic_complexity": 5,
+                    "param_count": 1,
+                    "nesting": 3,
+                    "parent_class": null,
+                    "lineno": 7,
+                    "end_lineno": 15
+                }
+            ],
+            "classes": [],
+            "smells": [],
+            "suggestions": {}
+        },
+        {
+            "filename": "C:\\Users\\User\\Desktop\\code_quality_tool\\tests\\test_metrics.py",
+            "functions": [],
+            "classes": [],
+            "smells": [],
+            "suggestions": {}
+        }
+    ],
+    "module_duplicates": []
+}
